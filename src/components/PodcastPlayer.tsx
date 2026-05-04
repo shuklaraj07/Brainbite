@@ -13,13 +13,14 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({ subject, chapter, 
   const [loading, setLoading] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [language, setLanguage] = useState<'en' | 'hi'>('en');
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const handleGenerate = async () => {
     setLoading(true);
     setError(null);
     try {
-      const script = await generatePodcastScript(subject, chapter, classLevel);
+      const script = await generatePodcastScript(subject, chapter, classLevel, language);
       const url = await generateAudio(script);
       if (url) {
         setAudioUrl(url);
@@ -69,6 +70,27 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({ subject, chapter, 
           Listen to a personalized AI-generated explanation of <strong>{chapter}</strong>.
         </p>
       </div>
+
+      {!audioUrl && !loading && (
+        <div className="flex gap-2 p-1 bg-zinc-800 rounded-xl">
+          <button
+            onClick={() => setLanguage('en')}
+            className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
+              language === 'en' ? 'bg-orange-500 text-white shadow-lg' : 'text-zinc-500 hover:text-white'
+            }`}
+          >
+            English
+          </button>
+          <button
+            onClick={() => setLanguage('hi')}
+            className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all ${
+              language === 'hi' ? 'bg-orange-500 text-white shadow-lg' : 'text-zinc-500 hover:text-white'
+            }`}
+          >
+            Hindi
+          </button>
+        </div>
+      )}
 
       {error && (
         <div className="bg-rose-500/10 border border-rose-500/20 text-rose-500 text-sm px-4 py-2 rounded-lg">
@@ -125,6 +147,16 @@ export const PodcastPlayer: React.FC<PodcastPlayerProps> = ({ subject, chapter, 
             onPause={() => setIsPlaying(false)}
             className="hidden"
           />
+
+          <button
+            onClick={() => {
+              setAudioUrl(null);
+              setIsPlaying(false);
+            }}
+            className="text-xs text-zinc-500 hover:text-white transition-colors"
+          >
+            Change Language / Regenerate
+          </button>
         </div>
       )}
     </div>

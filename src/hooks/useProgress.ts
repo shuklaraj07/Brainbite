@@ -6,6 +6,7 @@ const STORAGE_KEY = 'brainbite_progress';
 const initialProgress: UserProgress = {
   completedChapters: [],
   bookmarks: [],
+  quizScores: {},
   selectedStream: null,
   selectedClass: null,
 };
@@ -13,7 +14,8 @@ const initialProgress: UserProgress = {
 export function useProgress() {
   const [progress, setProgress] = useState<UserProgress>(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : initialProgress;
+    const parsed = saved ? JSON.parse(saved) : initialProgress;
+    return { ...initialProgress, ...parsed }; // Ensure new fields are initialized
   });
 
   useEffect(() => {
@@ -38,8 +40,18 @@ export function useProgress() {
     }));
   };
 
+  const saveQuizScore = (chapterId: string, score: number, total: number) => {
+    setProgress(prev => ({
+      ...prev,
+      quizScores: {
+        ...prev.quizScores,
+        [chapterId]: { score, total, date: new Date().toISOString() }
+      }
+    }));
+  };
+
   const setStream = (stream: Stream) => setProgress(prev => ({ ...prev, selectedStream: stream }));
   const setClass = (cls: ClassLevel) => setProgress(prev => ({ ...prev, selectedClass: cls }));
 
-  return { progress, toggleComplete, toggleBookmark, setStream, setClass };
+  return { progress, toggleComplete, toggleBookmark, saveQuizScore, setStream, setClass };
 }

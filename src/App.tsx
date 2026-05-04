@@ -23,7 +23,9 @@ import {
   GraduationCap,
   PlayCircle,
   FileText,
-  Mic2
+  Mic2,
+  HelpCircle,
+  TrendingUp as ProgressIcon
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ReactMarkdown from 'react-markdown';
@@ -31,6 +33,8 @@ import { SYLLABUS } from './data/syllabus';
 import { useProgress } from './hooks/useProgress';
 import { generateNotes, searchSyllabus } from './services/ai';
 import { PodcastPlayer } from './components/PodcastPlayer';
+import { Quiz } from './components/Quiz';
+import { ProgressDashboard } from './components/ProgressDashboard';
 import { cn } from './lib/utils';
 import { Stream, ClassLevel } from './types';
 
@@ -95,7 +99,7 @@ const Header = () => {
                       className="w-full px-5 py-4 text-left hover:bg-white/5 flex flex-col border-b border-white/5 last:border-0 transition-colors"
                     >
                       <span className="text-sm font-bold text-white">{res.name}</span>
-                      <span className="text-xs text-zinc-500 mt-1 uppercase tracking-wider">{res.type} • Class {res.class} • {res.stream}</span>
+                      <span className="text-xs text-zinc-500 mt-1 uppercase tracking-wider">{res.type} • Class {res.class} {res.stream !== 'General' && `• ${res.stream}`}</span>
                     </button>
                   ))}
                 </motion.div>
@@ -113,8 +117,9 @@ const Header = () => {
 };
 
 const StreamSelection = () => {
-  const { setStream, setClass, progress } = useProgress();
+  const { setStream, setClass } = useProgress();
   const navigate = useNavigate();
+  const [selectedClass, setSelectedClass] = useState<ClassLevel | null>(null);
 
   const streams = [
     { id: 'PCM', name: 'Science (PCM)', desc: 'Physics, Chemistry, Mathematics' },
@@ -123,10 +128,29 @@ const StreamSelection = () => {
     { id: 'Arts', name: 'Arts / Humanities', desc: 'History, Pol Science, Geography' },
   ];
 
-  const handleSelect = (stream: Stream, cls: ClassLevel) => {
-    setStream(stream);
-    setClass(cls);
-    navigate('/dashboard');
+  const classes: { id: ClassLevel; name: string }[] = [
+    { id: '9', name: 'Class 9' },
+    { id: '10', name: 'Class 10' },
+    { id: '11', name: 'Class 11' },
+    { id: '12', name: 'Class 12' },
+  ];
+
+  const handleClassSelect = (cls: ClassLevel) => {
+    if (cls === '9' || cls === '10') {
+      setClass(cls);
+      setStream('General');
+      navigate('/dashboard');
+    } else {
+      setSelectedClass(cls);
+    }
+  };
+
+  const handleStreamSelect = (stream: Stream) => {
+    if (selectedClass) {
+      setClass(selectedClass);
+      setStream(stream);
+      navigate('/dashboard');
+    }
   };
 
   return (
@@ -152,41 +176,64 @@ const StreamSelection = () => {
             Master Your <span className="gradient-text">Future</span>
           </h1>
           <p className="text-zinc-400 text-xl max-w-2xl mx-auto">
-            Select your stream and class to access AI-powered notes, video lectures, and personalized podcasts.
+            {!selectedClass 
+              ? "Select your class to begin your learning journey."
+              : `Select your stream for Class ${selectedClass} to access specialized content.`
+            }
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {streams.map((s, idx) => (
-            <motion.div 
-              key={s.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * idx }}
-              className="glass rounded-3xl p-8 text-left hover:border-orange-500/50 transition-all group relative overflow-hidden"
+        {!selectedClass ? (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {classes.map((c, idx) => (
+              <motion.button
+                key={c.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.1 * idx }}
+                onClick={() => handleClassSelect(c.id)}
+                className="glass rounded-3xl p-8 flex flex-col items-center justify-center gap-4 hover:border-orange-500/50 transition-all group"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 group-hover:bg-orange-500 group-hover:text-white transition-all">
+                  <GraduationCap size={32} />
+                </div>
+                <span className="text-xl font-bold text-white">{c.name}</span>
+              </motion.button>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {streams.map((s, idx) => (
+                <motion.div 
+                  key={s.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * idx }}
+                  className="glass rounded-3xl p-8 text-left hover:border-orange-500/50 transition-all group relative overflow-hidden"
+                >
+                  <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <GraduationCap size={80} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-2">{s.name}</h3>
+                  <p className="text-zinc-500 text-sm mb-8 leading-relaxed">{s.desc}</p>
+                  <button
+                    onClick={() => handleStreamSelect(s.id as Stream)}
+                    className="w-full py-3 bg-zinc-800 hover:bg-orange-500 text-white rounded-xl font-bold transition-all transform hover:scale-105 active:scale-95"
+                  >
+                    Select Stream
+                  </button>
+                </motion.div>
+              ))}
+            </div>
+            <button 
+              onClick={() => setSelectedClass(null)}
+              className="text-zinc-500 hover:text-white transition-colors flex items-center gap-2 mx-auto"
             >
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <GraduationCap size={80} />
-              </div>
-              <h3 className="text-2xl font-bold text-white mb-2">{s.name}</h3>
-              <p className="text-zinc-500 text-sm mb-8 leading-relaxed">{s.desc}</p>
-              <div className="flex gap-4">
-                <button
-                  onClick={() => handleSelect(s.id as Stream, '11')}
-                  className="flex-1 py-3 bg-zinc-800 hover:bg-orange-500 text-white rounded-xl font-bold transition-all transform hover:scale-105 active:scale-95"
-                >
-                  Class 11
-                </button>
-                <button
-                  onClick={() => handleSelect(s.id as Stream, '12')}
-                  className="flex-1 py-3 bg-zinc-800 hover:bg-orange-500 text-white rounded-xl font-bold transition-all transform hover:scale-105 active:scale-95"
-                >
-                  Class 12
-                </button>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              ← Back to Class Selection
+            </button>
+          </div>
+        )}
       </motion.div>
     </div>
   );
@@ -207,14 +254,23 @@ const Dashboard = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="text-4xl font-extrabold text-white tracking-tight">My <span className="gradient-text">Dashboard</span></h2>
-          <p className="text-zinc-500 text-lg mt-2">Class {progress.selectedClass} • {progress.selectedStream}</p>
+          <p className="text-zinc-500 text-lg mt-2">Class {progress.selectedClass} {progress.selectedStream !== 'General' && `• ${progress.selectedStream}`}</p>
         </div>
-        <button 
-          onClick={() => navigate('/')}
-          className="px-6 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:border-zinc-700 transition-all"
-        >
-          Change Stream
-        </button>
+        <div className="flex gap-4">
+          <Link 
+            to="/progress"
+            className="px-6 py-2 bg-orange-500 text-white rounded-xl text-sm font-bold hover:bg-orange-600 transition-all flex items-center gap-2"
+          >
+            <ProgressIcon size={18} />
+            View Progress
+          </Link>
+          <button 
+            onClick={() => navigate('/')}
+            className="px-6 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:border-zinc-700 transition-all"
+          >
+            Change Class
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -338,7 +394,7 @@ const ChapterView = () => {
   const { classId, streamId, subjectId, chapterId } = useParams();
   const { progress, toggleComplete } = useProgress();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'notes' | 'video' | 'podcast'>('notes');
+  const [activeTab, setActiveTab] = useState<'notes' | 'video' | 'podcast' | 'quiz'>('notes');
   const [notes, setNotes] = useState<string>('');
   const [loadingNotes, setLoadingNotes] = useState(false);
 
@@ -388,6 +444,7 @@ const ChapterView = () => {
           { id: 'notes', label: 'Written Notes', icon: FileText },
           { id: 'video', label: 'Video Lecture', icon: PlayCircle },
           { id: 'podcast', label: 'AI Podcast', icon: Mic2 },
+          { id: 'quiz', label: 'Practice Quiz', icon: HelpCircle },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -460,6 +517,17 @@ const ChapterView = () => {
             />
           </div>
         )}
+
+        {activeTab === 'quiz' && (
+          <div className="py-8">
+            <Quiz 
+              chapterId={chapter.id}
+              subject={subject!.name} 
+              chapter={chapter.title} 
+              classLevel={classId!} 
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -476,6 +544,15 @@ export default function App() {
           <Routes>
             <Route path="/" element={<StreamSelection />} />
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/progress" element={
+              <div className="container mx-auto px-4 py-12">
+                <div className="mb-10">
+                  <h2 className="text-4xl font-extrabold text-white tracking-tight">Learning <span className="gradient-text">Progress</span></h2>
+                  <p className="text-zinc-500 text-lg mt-2">Track your journey and performance across all subjects.</p>
+                </div>
+                <ProgressDashboard />
+              </div>
+            } />
             <Route path="/subject/:classId/:streamId/:subjectId" element={<SubjectView />} />
             <Route path="/chapter/:classId/:streamId/:subjectId/:chapterId" element={<ChapterView />} />
           </Routes>

@@ -1,6 +1,51 @@
-import { GoogleGenAI, Modality, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI, Modality, ThinkingLevel, Type } from "@google/genai";
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+
+export async function generateQuiz(subject: string, chapter: string, classLevel: string) {
+  const prompt = `Generate a 5-question multiple-choice quiz for CBSE Class ${classLevel} ${subject} chapter: "${chapter}". 
+  
+  For each question:
+  - Provide 4 options.
+  - Specify the correct answer index (0-3).
+  - Include a brief explanation of why the answer is correct.`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: prompt,
+      config: {
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.ARRAY,
+          items: {
+            type: Type.OBJECT,
+            properties: {
+              id: { type: Type.STRING },
+              question: { type: Type.STRING },
+              options: {
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
+              },
+              correctAnswer: { type: Type.INTEGER },
+              explanation: { type: Type.STRING }
+            },
+            required: ["id", "question", "options", "correctAnswer", "explanation"]
+          }
+        }
+      }
+    });
+    
+    if (response.text) {
+      return JSON.parse(response.text);
+    }
+    return [];
+  } catch (error) {
+    console.error("Error generating quiz:", error);
+    return [];
+  }
+}
 
 export async function generateNotes(subject: string, chapter: string, classLevel: string) {
   const prompt = `Generate concise yet comprehensive educational notes for CBSE Class ${classLevel} ${subject} chapter: "${chapter}". 
@@ -30,10 +75,12 @@ export async function generateNotes(subject: string, chapter: string, classLevel
   }
 }
 
-export async function generatePodcastScript(subject: string, chapter: string, classLevel: string) {
+export async function generatePodcastScript(subject: string, chapter: string, classLevel: string, language: 'en' | 'hi' = 'en') {
+  const isHindi = language === 'hi';
   const prompt = `Create a short, engaging educational podcast script (approx 200 words) for CBSE Class ${classLevel} ${subject} chapter: "${chapter}". 
   
-  - Start with: "Welcome to Brainbite."
+  - Language: ${isHindi ? 'Hindi (Hinglish is also okay for technical terms)' : 'English'}
+  - Start with: "${isHindi ? 'Brainbite में आपका स्वागत है।' : 'Welcome to Brainbite.'}"
   - Explain 2-3 core ideas clearly.
   - End with an encouraging closing.
   

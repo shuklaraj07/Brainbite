@@ -1,7 +1,159 @@
 import { Subject, Stream, ClassLevel } from '../types';
 
 export const SYLLABUS: Record<ClassLevel, Record<Stream, Subject[]>> = {
+  '9': {
+    'General': [
+      {
+        id: '9-sci',
+        name: 'Science',
+        icon: 'Beaker',
+        chapters: [
+          { id: '9-sci-1', title: 'Matter in Our Surroundings', description: 'Physical nature of matter and states of matter.' },
+          { id: '9-sci-2', title: 'Is Matter Around Us Pure?', description: 'Mixtures, solutions, and separation techniques.' },
+          { id: '9-sci-3', title: 'Atoms and Molecules', description: 'Laws of chemical combination and atomic mass.' },
+          { id: '9-sci-4', title: 'Structure of the Atom', description: 'Charged particles in matter and models of atom.' },
+          { id: '9-sci-5', title: 'The Fundamental Unit of Life', description: 'Cell structure and functions.' },
+          { id: '9-sci-6', title: 'Tissues', description: 'Plant and animal tissues.' },
+          { id: '9-sci-7', title: 'Motion', description: 'Describing motion and equations of motion.' },
+          { id: '9-sci-8', title: 'Force and Laws of Motion', description: 'Balanced and unbalanced forces.' },
+          { id: '9-sci-9', title: 'Gravitation', description: 'Universal law of gravitation and free fall.' },
+          { id: '9-sci-10', title: 'Work and Energy', description: 'Work, energy, and power concepts.' },
+          { id: '9-sci-11', title: 'Sound', description: 'Production and propagation of sound.' },
+          { id: '9-sci-12', title: 'Improvement in Food Resources', description: 'Crop variety improvement and management.' }
+        ]
+      },
+      {
+        id: '9-math',
+        name: 'Mathematics',
+        icon: 'Calculator',
+        chapters: [
+          { id: '9-math-1', title: 'Number Systems', description: 'Irrational numbers and real numbers.' },
+          { id: '9-math-2', title: 'Polynomials', description: 'Remainder theorem and factorization.' },
+          { id: '9-math-3', title: 'Coordinate Geometry', description: 'Cartesian system.' },
+          { id: '9-math-4', title: 'Linear Equations in Two Variables', description: 'Graph of a linear equation.' },
+          { id: '9-math-5', title: 'Introduction to Euclid\'s Geometry', description: 'Axioms and postulates.' },
+          { id: '9-math-6', title: 'Lines and Angles', description: 'Pairs of angles and parallel lines.' },
+          { id: '9-math-7', title: 'Triangles', description: 'Congruence of triangles.' },
+          { id: '9-math-8', title: 'Quadrilaterals', description: 'Properties of parallelograms.' },
+          { id: '9-math-9', title: 'Circles', description: 'Angle subtended by a chord.' },
+          { id: '9-math-10', title: 'Heron\'s Formula', description: 'Area of a triangle.' },
+          { id: '9-math-11', title: 'Surface Areas and Volumes', description: 'Cylinder, cone, and sphere.' },
+          { id: '9-math-12', title: 'Statistics', description: 'Graphical representation of data.' }
+        ]
+      },
+      {
+        id: '9-soc',
+        name: 'Social Science',
+        icon: 'History',
+        chapters: [
+          { id: '9-soc-1', title: 'The French Revolution', description: 'History: End of monarchy.' },
+          { id: '9-soc-2', title: 'Socialism in Europe and the Russian Revolution', description: 'History: Rise of socialism.' },
+          { id: '9-soc-3', title: 'Nazism and the Rise of Hitler', description: 'History: Germany under Hitler.' },
+          { id: '9-soc-4', title: 'India - Size and Location', description: 'Geography: Basics of India.' },
+          { id: '9-soc-5', title: 'Physical Features of India', description: 'Geography: Mountains, plains, and plateaus.' },
+          { id: '9-soc-6', title: 'What is Democracy? Why Democracy?', description: 'Civics: Understanding democracy.' },
+          { id: '9-soc-7', title: 'Constitutional Design', description: 'Civics: Making of the constitution.' },
+          { id: '9-soc-8', title: 'The Story of Village Palampur', description: 'Economics: Basic economic concepts.' }
+        ]
+      },
+      {
+        id: '9-eng',
+        name: 'English',
+        icon: 'BookOpen',
+        chapters: [
+          { id: '9-eng-1', title: 'The Fun They Had', description: 'A story about future schools.' },
+          { id: '9-eng-2', title: 'The Sound of Music', description: 'Evelyn Glennie and Bismillah Khan.' },
+          { id: '9-eng-3', title: 'The Little Girl', description: 'A story about a girl and her father.' },
+          { id: '9-eng-4', title: 'A Truly Beautiful Mind', description: 'About Albert Einstein.' },
+          { id: '9-eng-5', title: 'The Snake and the Mirror', description: 'A humorous story.' },
+          { id: '9-eng-6', title: 'My Childhood', description: 'A.P.J. Abdul Kalam\'s early life.' },
+          { id: '9-eng-7', title: 'Reach for the Top', description: 'Santosh Yadav and Maria Sharapova.' },
+          { id: '9-eng-8', title: 'Kathmandu', description: 'A travelogue.' },
+          { id: '9-eng-9', title: 'If I Were You', description: 'A play.' }
+        ]
+      }
+    ],
+    'PCM': [], 'PCB': [], 'Commerce': [], 'Arts': []
+  },
+  '10': {
+    'General': [
+      {
+        id: '10-sci',
+        name: 'Science',
+        icon: 'Beaker',
+        chapters: [
+          { id: '10-sci-1', title: 'Chemical Reactions and Equations', description: 'Types of chemical reactions.' },
+          { id: '10-sci-2', title: 'Acids, Bases and Salts', description: 'Chemical properties and pH.' },
+          { id: '10-sci-3', title: 'Metals and Non-metals', description: 'Properties and extraction.' },
+          { id: '10-sci-4', title: 'Carbon and its Compounds', description: 'Bonding and versatile nature of carbon.' },
+          { id: '10-sci-5', title: 'Life Processes', description: 'Nutrition, respiration, and excretion.' },
+          { id: '10-sci-6', title: 'Control and Coordination', description: 'Nervous system and hormones.' },
+          { id: '10-sci-7', title: 'How do Organisms Reproduce?', description: 'Asexual and sexual reproduction.' },
+          { id: '10-sci-8', title: 'Heredity and Evolution', description: 'Mendel\'s contribution.' },
+          { id: '10-sci-9', title: 'Light - Reflection and Refraction', description: 'Spherical mirrors and lenses.' },
+          { id: '10-sci-10', title: 'The Human Eye and the Colourful World', description: 'Defects of vision and atmospheric refraction.' },
+          { id: '10-sci-11', title: 'Electricity', description: 'Ohm\'s law and heating effect.' },
+          { id: '10-sci-12', title: 'Magnetic Effects of Electric Current', description: 'Field lines and electromagnetic induction.' },
+          { id: '10-sci-13', title: 'Our Environment', description: 'Ecosystem and ozone depletion.' }
+        ]
+      },
+      {
+        id: '10-math',
+        name: 'Mathematics',
+        icon: 'Calculator',
+        chapters: [
+          { id: '10-math-1', title: 'Real Numbers', description: 'Fundamental theorem of arithmetic.' },
+          { id: '10-math-2', title: 'Polynomials', description: 'Relationship between zeroes and coefficients.' },
+          { id: '10-math-3', title: 'Pair of Linear Equations in Two Variables', description: 'Graphical and algebraic methods.' },
+          { id: '10-math-4', title: 'Quadratic Equations', description: 'Standard form and nature of roots.' },
+          { id: '10-math-5', title: 'Arithmetic Progressions', description: 'n-th term and sum of n terms.' },
+          { id: '10-math-6', title: 'Triangles', description: 'Similarity of triangles.' },
+          { id: '10-math-7', title: 'Coordinate Geometry', description: 'Distance and section formulas.' },
+          { id: '10-math-8', title: 'Introduction to Trigonometry', description: 'Trigonometric ratios and identities.' },
+          { id: '10-math-9', title: 'Some Applications of Trigonometry', description: 'Heights and distances.' },
+          { id: '10-math-10', title: 'Circles', description: 'Tangent to a circle.' },
+          { id: '10-math-11', title: 'Area Related to Circles', description: 'Sector and segment areas.' },
+          { id: '10-math-12', title: 'Surface Areas and Volumes', description: 'Combination of solids.' },
+          { id: '10-math-13', title: 'Statistics', description: 'Mean, median, and mode.' },
+          { id: '10-math-14', title: 'Probability', description: 'Theoretical probability.' }
+        ]
+      },
+      {
+        id: '10-soc',
+        name: 'Social Science',
+        icon: 'History',
+        chapters: [
+          { id: '10-soc-1', title: 'The Rise of Nationalism in Europe', description: 'History: Making of nations.' },
+          { id: '10-soc-2', title: 'Nationalism in India', description: 'History: Freedom struggle.' },
+          { id: '10-soc-3', title: 'Resources and Development', description: 'Geography: Types of resources.' },
+          { id: '10-soc-4', title: 'Forest and Wildlife Resources', description: 'Geography: Conservation.' },
+          { id: '10-soc-5', title: 'Power Sharing', description: 'Civics: Belgium and Sri Lanka.' },
+          { id: '10-soc-6', title: 'Federalism', description: 'Civics: Vertical division of power.' },
+          { id: '10-soc-7', title: 'Development', description: 'Economics: Different perspectives.' },
+          { id: '10-soc-8', title: 'Sectors of the Indian Economy', description: 'Economics: Primary, secondary, tertiary.' }
+        ]
+      },
+      {
+        id: '10-eng',
+        name: 'English',
+        icon: 'BookOpen',
+        chapters: [
+          { id: '10-eng-1', title: 'A Letter to God', description: 'A story about faith.' },
+          { id: '10-eng-2', title: 'Nelson Mandela: Long Walk to Freedom', description: 'Excerpts from his autobiography.' },
+          { id: '10-eng-3', title: 'Two Stories about Flying', description: 'His First Flight and Black Aeroplane.' },
+          { id: '10-eng-4', title: 'From the Diary of Anne Frank', description: 'Excerpts from the famous diary.' },
+          { id: '10-eng-5', title: 'Glimpses of India', description: 'A Baker from Goa, Coorg, and Tea from Assam.' },
+          { id: '10-eng-6', title: 'Mijbil the Otter', description: 'A story about a pet otter.' },
+          { id: '10-eng-7', title: 'Madam Rides the Bus', description: 'A story about a young girl\'s first bus ride.' },
+          { id: '10-eng-8', title: 'The Sermon at Benares', description: 'About Lord Buddha.' },
+          { id: '10-eng-9', title: 'The Proposal', description: 'A one-act play.' }
+        ]
+      }
+    ],
+    'PCM': [], 'PCB': [], 'Commerce': [], 'Arts': []
+  },
   '11': {
+    'General': [],
     'PCM': [
       {
         id: '11-phy',
@@ -191,6 +343,7 @@ export const SYLLABUS: Record<ClassLevel, Record<Stream, Subject[]>> = {
     ]
   },
   '12': {
+    'General': [],
     'PCM': [
       {
         id: '12-phy',
